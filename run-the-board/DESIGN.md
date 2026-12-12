@@ -162,6 +162,9 @@ You are the attending anesthesiologist running the OR board. Surgeons line up at
 - **Trauma OR:** blood cooler and rapid infuser in the bottom-left corner, a cell saver on the right. The head of the bed stays clear. ("ALWAYS READY" label removed: extra text.)
 - **Liver transplant room looks:** TEG/ROTEM machine with a tracing that draws itself during the case and a rapid infuser (bottom-left), a blood cooler (red cells, plasma, platelets) and a cell saver on the right. Veno-venous bypass skipped. **A blood bank / MTP or TEG upgrade was discussed and skipped** by the owner.
 - **Heart/lung transplant room:** the organ cooler appears on the left only during the case (the donor organ has arrived). Otherwise the room keeps its bypass pump, TEE and ECMO. Owner wants specialty gear that tells you what the room is, never clutter.
+- **Urology:** a surgeon console in the bottom-left once the robot is bought; for robotic cases only (not cysto) the surgeon walks to the console for the case and back to the table for closing.
+- **Joints:** a tourniquet machine (bottom-left) showing 300 with a cuff line to the leg during the case.
+- **Hospital doctors' lounge:** coffee machine and a box of donuts on a counter. **Pre-anes clinic:** a Mallampati chart on the wall and an exam table.
 - **Spine room looks:** neuromonitoring cart with moving waveforms and a neuromonitoring tech during the case (bottom-left), a cell saver (right), and the patient face down on a prone pillow during the case.
 - **Crani (neuro) room looks:** a navigation tower with its camera (bottom-left) and Mayfield pins around the head during the case.
 - **Rejected by the owner:** trauma upgrades (video laryngoscope, MTP/rapid infuser pay bump, cell saver bonus, activation-level pay). Not for step 1 and not planned for step 2; only if the owner brings it up again.
