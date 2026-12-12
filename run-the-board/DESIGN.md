@@ -165,6 +165,8 @@ You are the attending anesthesiologist running the OR board. Surgeons line up at
 - **Urology:** a surgeon console in the bottom-left once the robot is bought; for robotic cases only (not cysto) the surgeon walks to the console for the case and back to the table for closing.
 - **Joints:** a tourniquet machine (bottom-left) showing 300 with a cuff line to the leg during the case.
 - **Hospital doctors' lounge:** coffee machine and a box of donuts on a counter. **Pre-anes clinic:** a Mallampati chart on the wall and an exam table.
+- **Cath lab control room:** the oversized cath lab is split by a glass wall (door gap at the bottom). Left: the procedure room with the table, C-arm, monitor bank, CRNA, a lead apron rack and a contrast injector. Right: the control room with two cath lab techs at a desk of monitors (tracings and an X-ray image during the case). No gameplay change. A separate EP lab was discussed as a possible step 2 idea.
+- **Noted for later (owner):** an anesthesia workroom (Pyxis, airway carts, tech supplies) is something the department probably needs; the ICU may feel too small. Neither is planned yet.
 - **Spine room looks:** neuromonitoring cart with moving waveforms and a neuromonitoring tech during the case (bottom-left), a cell saver (right), and the patient face down on a prone pillow during the case.
 - **Crani (neuro) room looks:** a navigation tower with its camera (bottom-left) and Mayfield pins around the head during the case.
 - **Rejected by the owner:** trauma upgrades (video laryngoscope, MTP/rapid infuser pay bump, cell saver bonus, activation-level pay). Not for step 1 and not planned for step 2; only if the owner brings it up again.
