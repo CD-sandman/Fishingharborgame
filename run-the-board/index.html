@@ -506,7 +506,7 @@ const UPG=[
  U('wordir',"Women's center OR director",12260000,'staff','w',"Runs the women's center board for you."),
  U('wlact','Lactation & postpartum',12420000,'bldg','w','A private lactation and postpartum suite: women\'s recovery is 30% shorter.',[WX+337,WY+1310]),
  U('wpharm','Boutique pharmacy',12580000,'bldg','w','A pharmacy counter in the family lounge for prenatal vitamins and fertility meds: a small steady income.',[WX+337,WY+1500]),
- U('wgarden','Green atrium seating',12740000,'bldg','w','Benches and a café cart in the green atrium: women\'s hospital surgeons get grumpy half as fast.',[WX+337,WY+1430]),
+ U('wgarden','Green atrium seating',12740000,'bldg','w','Benches and a café cart in the green atrium, out the family lounge\'s glass doors: women\'s hospital surgeons get grumpy half as fast.',[WX+WW+46,WY+1470]),
 ];
 // optional hires (recruiting office): never hinted, never required, not counted in the star total
 const OPT=[
@@ -769,7 +769,7 @@ area('a_work',720,Y_A+290,KX-720,230,{floor:'office',lock:'awork'});portal('hall
 (function(){const X=WX,Y=WY,R=WX+WW,B=WY+WDH,L1=275,H0=287,H1=387,R0=399;
   hwall(X,R,Y,[[X+652,X+708,'women']]);
   vwall(X,Y+12,B,[[Y+120,Y+180,'women']]);
-  vwall(R-12,Y+12,B,[[Y+1290,Y+1350,'wretr'],[Y+1442,Y+1502]]);
+  vwall(R-12,Y+12,B,[[Y+1290,Y+1350,'wretr'],[Y+1414,Y+1528]]);
   hwall(X,R,B-12,[[X+H0+10,X+H1-10,'wbirth']]);
   area('w_lobby',X+12,Y+12,696,266,{floor:'lobby',b:'w',lock:'women'});
   orRow(rowRooms('w',0),Y+290,'w_lobby','w_corr',X);
@@ -1514,7 +1514,7 @@ function collide(x,y,r){
   return [x,y];
 }
 const doorOpen=g=>!g.lock||has(g.lock);
-function maxX(){return has('kids')||has('tower')?KX+800:780;}
+function maxX(){return has('women')?WX+WW+200:has('kids')||has('tower')?KX+800:780;}
 function maxY(){return has('women')?WY+WDH+60:has('fetal')?FY+FH+60:has('merger')?Y_A+AH+170:has('affil')?Y_H+1020:1020;}
 function movePlayer(dt){
   const [ix,iy]=inputVec(dt);const sp=MOD.speed;
@@ -2922,6 +2922,7 @@ function decorWomen(){
     else lab(a,'Transfer · coming','rgba(90,90,100,.5)',72);}
   {const a=RM('w_fwait');if(has('wretr')){lab(a,'Fertility waiting','rgba(91,33,182,.8)');add(a.y+110,()=>{for(let i=0;i<5;i++)fillRR(a.x+24+i*52,a.y+80,32,20,6,'#ddd6fe');person(a.x+40,a.y+84,{body:'#f9a8d4',cap:'#5b3a29',pat:null,skin:SKINS[2],seed:1070,s:0.72});person(a.x+196,a.y+84,{body:'#93c5fd',cap:'#3b2f2f',pat:null,skin:SKINS[5],seed:1071,s:0.72});});fertWaitDecor(a);}}
   {const a=RM('w_family');lab(a,'Family lounge','rgba(146,64,14,.8)');familyLoungeDecor(a);
+    add(a.y+130,()=>{const x=a.x+a.w+6;fillRR(x-3,a.y+12,6,4,1,'#94a3b8');fillRR(x-3,a.y+126,6,4,1,'#94a3b8');ctx.fillStyle='rgba(186,230,253,.35)';ctx.fillRect(x-2,a.y+16,4,110);txt('GARDEN →',a.x+a.w-34,a.y+120,5,'#15803d',800);});
     add(a.y+110,()=>{fillRR(a.x+30,a.y+66,96,24,8,'#fbcfe8');fillRR(a.x+28,a.y+56,100,12,5,'#f9a8d4');person(a.x+58,a.y+70,{body:'#74b9ff',cap:'#5b3a29',pat:null,skin:SKINS[1],seed:1040,s:0.74});person(a.x+96,a.y+70,{body:'#f6b93b',cap:'#5b3a29',pat:null,skin:SKINS[4],seed:1041,s:0.74});
       fillRR(a.x+150,a.y+52,46,38,4,'#fde68a');circ(a.x+173,a.y+71,7,'#f59e0b');
       if(has('wpharm')){fillRR(a.x+210,a.y+30,80,12,2,'#e9d5ff');for(let j=0;j<8;j++)fillRR(a.x+212+j*10,a.y+32,7,8,1.5,['#f472b6','#fbbf24','#a78bfa','#34d399'][j%4]);fillRR(a.x+210,a.y+80,80,14,4,'#c4b5fd');person(a.x+250,a.y+74,{body:'#ffffff',cap:'#4c1d95',pat:null,skin:SKINS[2],seed:1020,coat:true,s:0.74});txt('PHARMACY',a.x+250,a.y+104,4.5,'#4c1d95',800);}});}
