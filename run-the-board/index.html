@@ -535,11 +535,11 @@ const UPG=[
  U('wres','OB anesthesia residents',13060000,'staff','w','A resident rotation at the women\'s center: a resident takes Gyn OR 1 for the big open gyn-onc cases, and a second resident works the labor floor.'),
  U('wfellow','OB anesthesia fellowship',13220000,'staff','w','Two OB anesthesia fellows: one stays in the hybrid accreta OR, the second takes C-section 1 for the high-risk C-sections and runs the hemorrhage calls faster.'),
  // Level I Trauma Center: below the academic center, around the blood bank's straight trauma route
- U('tcenter','Level I Trauma Center',13500000,'bldg','x','A Level I trauma center behind the blood bank: five glass resus bays around Trauma Command, Trauma OR 1 and a trauma PACU. The academic resus bays move here, and every stretcher rolls straight down the trauma route.',[340,BBY+BBH-50]),
+ U('tcenter','Level I Trauma Center',13500000,'bldg','x','A Level I trauma center behind the blood bank: four glass resus bays around Trauma Command, Trauma OR 1 and a trauma PACU. The academic resus bays move here, and every stretcher rolls straight down the trauma route.',[340,BBY+BBH-50]),
  U('xor2','Trauma OR 2',13660000,'room','x','A second big trauma OR right across from the bays: lead, blood fridge, rapid infuser.',[154,5358]),
  U('xstep','Trauma step-down',13820000,'bldg','x','Eight step-down beds next to Trauma Command: stable patients stay here instead of the far ICU.',[-390,5358]),
  U('xhyb','Hybrid OR (RAPTOR)',13980000,'room','x','Angio, REBOA and open surgery in one big room: bleeding pelvises and livers stopped without a trip to IR.',[-134,5358]),
- U('xct','Trauma CT on rails',14140000,'equip','x','The CT slides through the wall into bay 3, the big CT bay: answers in minutes, and every trauma airway pays 25% more.'),
+ U('xct','Trauma CT on rails',14140000,'equip','x','A CT right off the resus hall, down a short imaging hallway steps from every bay: answers in minutes, and every trauma airway pays 25% more.'),
  U('xburn','Burn OR',14300000,'room','x','Kept hot at 85°F with heat lamps, warmed fluids, a dermatome and a mesher.',[567,5358]),
  U('xpacu8','Trauma PACU: 8 bays',14460000,'staff','x','Trauma PACU grows from 4 to 8 bays.'),
  U('xortho','Ortho trauma OR',14620000,'room','x','Fracture table and C-arm: hip fractures and femurs come up from step-down.',[-422,5752]),
@@ -914,11 +914,11 @@ portal('i_corr','i_trsp',-360,Y_A+910,-360,Y_A+955,'itrauma');portal('i_trsp','i
   // six glass trauma bays (isolation rooms with sliding glass doors), defined before the hall
   vwall(72,4712,4882);vwall(290,4712,4882);hwall(72,302,4870,[[157,217,TL]]);
   vwall(378,4712,4882);hwall(378,R-136,4870,[[390,430,TL]]);
-  vwall(430,4882,5142,[[4982,5042,TL]]);
+  vwall(430,4882,5142,[[4950,5074,TL]]);
   hwall(378,R-136,5142,[[390,430,TL]]);vwall(378,5142,5312);
   hwall(72,302,5142,[[157,217,TL]]);vwall(72,5142,5312);vwall(290,5142,5312);
   area('x_b1',84,4712,206,158,{floor:'none',lock:TL});area('x_b2',390,4712,222,158,{floor:'none',lock:TL});
-  area('x_b3',442,4882,170,260,{floor:'none',lock:TL});
+  area('x_img',442,4882,170,260,{floor:'hall',lock:TL});
   area('x_b4',390,5154,222,158,{floor:'none',lock:TL});area('x_b5',84,5154,206,158,{floor:'none',lock:TL});
   area('x_step',-560,4712,448,600,{floor:'pacu',lock:'xstep'});area('x_hall',-100,4712,712,600,{floor:'resus',lock:TL});
   area('x_ct',624,4712,124,238,{floor:'sky',lock:'xct'});area('x_xray',624,4962,124,168,{floor:'sky',lock:'ximg'});area('x_mri',624,5142,124,170,{floor:'sky',lock:'ximg'});
@@ -940,8 +940,8 @@ portal('i_corr','i_trsp',-360,Y_A+910,-360,Y_A+955,'itrauma');portal('i_trsp','i
   portal('bb_hall','x_link',340,BBY+BBH-30,340,4690,TL);portal('x_link','x_hall',340,4690,340,4740,TL);
   portal('x_hall','x_decon',-50,4730,-50,4670,TL);portal('x_step','x_block',-450,4730,-450,4670,'xblock');portal('x_step','x_proc',-224,4730,-224,4670,'xproc');
   portal('x_hall','x_step',-80,4760,-140,4760,'xstep');portal('x_hall','x_step',-80,5270,-140,5270,'xstep');
-  portal('x_b3','x_ct',590,4930,650,4930,'xct');portal('x_b3','x_xray',590,5085,650,5085,'ximg');
-  portal('x_hall','x_b1',187,4900,187,4850,TL);portal('x_hall','x_b2',410,4900,410,4850,TL);portal('x_hall','x_b3',410,5012,465,5012,TL);
+  portal('x_img','x_ct',590,4930,650,4930,'xct');portal('x_img','x_xray',590,5085,650,5085,'ximg');
+  portal('x_hall','x_b1',187,4900,187,4850,TL);portal('x_hall','x_b2',410,4900,410,4850,TL);portal('x_hall','x_img',410,5012,465,5012,TL);
   portal('x_hall','x_b4',410,5112,410,5170,TL);portal('x_hall','x_b5',187,5112,187,5170,TL);portal('x_cor1','x_mri',690,5345,690,5290,'ximg');
   portal('x_hall','x_cor1',340,5290,340,5345,TL);portal('x_hall','x_cor1',-10,5290,-10,5345,TL);portal('x_step','x_cor1',-390,5290,-390,5345,'xstep');
   portal('x_cor1','xor1',-422,5370,-422,5430,TL);portal('x_cor1','xhyb',-134,5370,-134,5430,'xhyb');portal('x_cor1','xor2',154,5370,154,5430,'xor2');portal('x_cor1','xburn',567,5370,567,5430,'xburn');
@@ -1005,7 +1005,7 @@ const ROOFC=['rpayer','rexcl','rmalp','rdash'],ROOF_WHO={rpayer:['Payer VP','#1e
 [['cs_floor','rf_stairs',[CSX+430,CSY+34],[CSX+430,CSY-24],'roof'],['rf_stairs','rf_roof',[CSX+430,RFY+566],[CSX+430,RFY+526]],['rf_roof','rf_pav',[CSX+430,PAV.y1+22],[CSX+430,PAV.y1-22]],['rf_roof','rf_pav',[PAV.x1+24,RFY+266],[PAV.x1-24,RFY+266]]].forEach(([a,b,pa,pb,lock])=>{PORTALS.push({a,b,pa,pb,lock});ADJ[a].push({to:b,a:pa,b:pb,lock});ADJ[b].push({to:a,a:pb,b:pa,lock});});
 const EL_A=[40,Y_A+84],EL_S=[CSX+96,CSY+118];
 for(const k in IPODS)BEDS[k]=IPODS[k].beds;BEDS.w=[0,1,2,3,4,5,6,7].map(i=>[WX+46+(i%4)*62,WY+(i<4?1000:1170)]);BEDS.x=[0,1,2,3,4,5,6,7].map(i=>[50+(i%4)*68,i<4?5880:6040]);BEDS.xs=[0,1,2,3,4,5,6,7].map(i=>[-510+(i%4)*110,i<4?4800:5200]);BEDS.k=BEDS.a.map(p=>[p[0]+KX,p[1]]);BEDS.t=BEDS.a.map(p=>[p[0]+KX,p[1]-Y_A+Y_H]);BEDS.picu=BEDS.icu.map(p=>[p[0]+KX,p[1]]);BEDS.l=BEDS.a.map(p=>[p[0]+LX,p[1]-Y_A]);BEDS.lsuite=[[LX+372,700],[LX+446,700],[LX+520,700],[LX+594,700]];BEDS.lvip=[[PX+534,PY+420],[PX+641,PY+420]];BEDS.f=[[KX+70,FY+682],[KX+225,FY+682],[KX+70,FY+800],[KX+225,FY+800]];BEDS.e=[0,1,2,3,4,5,6,7].map(k=>{const t=(110+k*20)*Math.PI/180;return [EX+1262+Math.cos(t)*150,500+Math.sin(t)*150];}).concat([[EX+1002,372],[EX+1002,502],[EX+1002,632]]); // 8–10: Phase 1 stretchers
-const XBAYS=[[187,4795],[501,4795],[527,5012],[501,5237],[187,5237]];
+const XBAYS=[[187,4795],[501,4795],[501,5237],[187,5237]];
 const SPOT_POS={labor_h:[[592,Y_H+885],[676,Y_H+885],[634,Y_H+968]],labor_a:[[592,Y_A+1425],[676,Y_A+1425],[634,Y_A+1515]],labor_w:[1552,1674,1796,1918,2040].map(y=>[WX+600,WY+y+55]),labor_w2:[1552,1674,1796,1918,2040].map(y=>[WX+110,WY+y+55]),resus:[[500,Y_A+1275],[630,Y_A+1275]]};
 SPOT_POS.block=[[470,930],[620,930]];SPOT_POS.xblk=[[-514,4590],[-454,4590],[-394,4590]];SPOT_POS.xproc=[[-280,4590],[-168,4590]];
 SPOT_POS.nicu=[[KX+495,Y_A+1062],[KX+670,Y_A+1062]];
@@ -2521,9 +2521,9 @@ function decorSim(){const X=SX;if(!visible(X-200,-60,1800,1560))return;
 }
 // ---- Level I Trauma Center drawing
 // the six trauma bays: glass isolation rooms with sliding doors, each with its own trauma team
-const XBAYROOM=[['x_b1','s'],['x_b2','s'],['x_b3','w'],['x_b4','n'],['x_b5','n']];
+const XBAYROOM=[['x_b1','s'],['x_b2','s'],['x_b4','n'],['x_b5','n']];
 function bayRooms(){
-  XBAYS.forEach((p,k)=>{const [x,y]=p,a=AREA[XBAYROOM[k][0]],door=XBAYROOM[k][1],sp=spots.find(q=>q.k==='resus'&&q.x===x&&q.y===y),busy=!!(sp&&(sp.st==='need'||sp.st==='arriving'||sp.act)),pt=sp&&sp.st==='need',f=Math.min(1,(a.w/2-8)/90),X=o=>x+o*f,dc=k===1||k===3?a.x+20:a.x+a.w/2;
+  XBAYS.forEach((p,k)=>{const [x,y]=p,a=AREA[XBAYROOM[k][0]],door=XBAYROOM[k][1],sp=spots.find(q=>q.k==='resus'&&q.x===x&&q.y===y),busy=!!(sp&&(sp.st==='need'||sp.st==='arriving'||sp.act)),pt=sp&&sp.st==='need',f=Math.min(1,(a.w/2-8)/90),X=o=>x+o*f,dc=k===1||k===2?a.x+20:a.x+a.w/2;
     // floor, lights and the glass walls
     ctx.fillStyle=busy?'#fde7cf':'#fff4e8';ctx.fillRect(a.x,a.y,a.w,a.h);ctx.strokeStyle='rgba(194,65,12,.12)';ctx.lineWidth=1;for(let gx=a.x+20;gx<a.x+a.w;gx+=20){ctx.beginPath();ctx.moveTo(gx,a.y);ctx.lineTo(gx,a.y+a.h);ctx.stroke();}
     const g=ctx.createRadialGradient(x,y,4,x,y,70);g.addColorStop(0,busy?'rgba(255,246,200,.75)':'rgba(255,246,200,.3)');g.addColorStop(1,'rgba(255,246,200,0)');ctx.fillStyle=g;ctx.fillRect(a.x,a.y,a.w,a.h);
@@ -2532,7 +2532,7 @@ function bayRooms(){
       if(door==='w'&&a.x>84)gl(a.x-12,a.y,12,a.h);if(door==='s')gl(a.x-12,a.y+a.h,a.w+24,12);if(door==='n')gl(a.x-12,a.y-12,a.w+24,12);
       ctx.fillStyle='rgba(255,255,255,.75)';
       // sliding glass door: two panels that slide open when the bay is busy
-      const o=busy?20:4;if(door==='s'||door==='n'){const dy=door==='s'?a.y+a.h:a.y-12,cx=dc;const hw=k===1||k===3?20:30;fillRR(cx-hw-o,dy+3,hw,6,2,'rgba(186,230,253,.95)');fillRR(cx+o,dy+3,hw,6,2,'rgba(186,230,253,.95)');}
+      const o=busy?20:4;if(door==='s'||door==='n'){const dy=door==='s'?a.y+a.h:a.y-12,cx=dc;const hw=k===1||k===2?20:30;fillRR(cx-hw-o,dy+3,hw,6,2,'rgba(186,230,253,.95)');fillRR(cx+o,dy+3,hw,6,2,'rgba(186,230,253,.95)');}
       else{const cy=a.y+a.h/2;fillRR(a.x-9,cy-30-o,6,30,2,'rgba(186,230,253,.95)');fillRR(a.x-9,cy+o,6,30,2,'rgba(186,230,253,.95)');}
       txt('Bay '+(k+1),a.x+a.w-22,a.y+10,6.5,'rgba(154,52,18,.9)',800);});
     // equipment: monitor boom, VL tower, ultrasound, Level 1 infuser, airway cart, light boom, Broselow tape; the head of the bed stays clear
@@ -2626,8 +2626,11 @@ function decorTrauma(){
   // ---- imaging
   {const a=A.x_ct;if(visible(a.x,a.y,a.w,a.h)){if(has('xct')){xLab(a,'CT','rgba(30,64,175,.8)');
       add(a.y+130,()=>{ctx.strokeStyle='#cbd5e1';ctx.lineWidth=14;ctx.beginPath();ctx.arc(a.x+62,a.y+90,30,0,6.283);ctx.stroke();ctx.strokeStyle='#94a3b8';ctx.lineWidth=2;ctx.beginPath();ctx.arc(a.x+62,a.y+90,22,0,6.283);ctx.stroke();});
-      ctx.strokeStyle='rgba(100,116,139,.8)';ctx.lineWidth=2;[4932,4964].forEach(y=>{ctx.beginPath();ctx.moveTo(a.x+a.w-8,y);ctx.lineTo(480,y);ctx.stroke();});txt('CT on rails → bay 3',a.x+a.w/2,a.y+170,4.6,'#1e3a8a',800);}
+      ctx.strokeStyle='rgba(100,116,139,.8)';ctx.lineWidth=2;}
     else xLab(a,'CT · coming','rgba(90,90,100,.5)',120);}}
+  {const a=A.x_img;if(visible(a.x,a.y,a.w,a.h)){txt('IMAGING',a.x+a.w/2,a.y+16,9,'rgba(30,64,175,.8)',800);
+    add(a.y+40,()=>{fillRR(a.x+a.w-58,a.y+28,50,14,3,'#1e40af');txt('CT →',a.x+a.w-33,a.y+35,6,'#fff',800);fillRR(a.x+a.w-58,a.y+184,50,14,3,'#1e40af');txt('X-RAY →',a.x+a.w-33,a.y+191,5.5,'#fff',800);});
+    if(has('xct'))add(a.y+120,()=>{fillRR(a.x+20,a.y+70,70,26,4,'#334155');fillRR(a.x+24,a.y+73,28,16,2,'#0f172a');fillRR(a.x+56,a.y+73,28,16,2,'#0f172a');ctx.strokeStyle='#e2e8f0';ctx.lineWidth=1;ctx.beginPath();ctx.arc(a.x+38,a.y+81,5,0,6.283);ctx.stroke();ctx.beginPath();ctx.arc(a.x+70,a.y+81,5,0,6.283);ctx.stroke();txt('CT CONTROL',a.x+55,a.y+104,4.4,'#334155',800);person(a.x+55,a.y+118,{body:'#64748b',cap:'#1e40af',pat:null,skin:SKINS[3],seed:1490,s:0.74});});}}
   [['x_xray','X-ray'],['x_mri','MRI']].forEach(q=>{const a=A[q[0]];if(!visible(a.x,a.y,a.w,a.h))return;if(!has('ximg')){xLab(a,q[1]+' · coming','rgba(90,90,100,.5)',80);return;}xLab(a,q[1],'rgba(30,64,175,.8)');
     if(q[0]==='x_mri')add(a.y+120,()=>{ell(a.x+62,a.y+80,34,26,'#e2e8f0');ell(a.x+62,a.y+80,16,12,'#475569');fillRR(a.x+52,a.y+80,20,40,4,'#cbd5e1');fillRR(a.x+8,a.y+140,40,14,3,'#fef08a');txt('NO METAL',a.x+28,a.y+147,4,'#a16207',800);});
     else add(a.y+120,()=>{fillRR(a.x+40,a.y+60,44,60,5,'#e2e8f0');fillRR(a.x+56,a.y+30,12,30,3,'#94a3b8');fillRR(a.x+50,a.y+54,24,10,3,'#64748b');});});
